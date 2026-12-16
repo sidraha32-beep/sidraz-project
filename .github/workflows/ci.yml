@@ -1,0 +1,17 @@
+name: C and Python checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C program
+        run: gcc -std=c11 -Wall -Wextra -Werror grade.c -o grade -lm
+      - name: Test Python calculations
+        run: |
+          python -m py_compile server.py
+          python - <<'PY'
+          from server import calculate
+          result = calculate({"courses":[{"name":"A","grade":85,"credits":7.5},{"name":"B","grade":92,"credits":7.5}]})
+          assert result["weighted_average"] == 88.5
+          PY

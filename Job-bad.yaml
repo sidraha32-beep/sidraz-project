@@ -1,0 +1,14 @@
+# Deliberately failing example for demonstrating Kubernetes Job failure handling.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: grade-calculator-failing-demo
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: intentional-failure
+          image: python:3.12-slim
+          command: ["python", "-c", "raise SystemExit('Intentional test failure')"]

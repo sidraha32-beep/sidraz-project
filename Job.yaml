@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: grade-calculator-check
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: check
+          image: python:3.12-slim
+          command: ["python", "-c", "print('Grade calculator job completed')"]
+  backoffLimit: 1
